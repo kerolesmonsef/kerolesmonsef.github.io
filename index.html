@@ -12,13 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <header class="topbar wrap">
     <a class="wordmark" href="#home" aria-label="Keroles Monsef home"><span class="mark">KM</span><span>Keroles Monsef</span></a>
     <nav aria-label="Main navigation">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a>
+      <a href="#system">System</a><a href="#work">Work</a><a href="#frontend">Frontend</a><a href="#experience">Experience</a><a href="#about">About</a>
       <a class="nav-contact" href="mailto:kerolesmonsef@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
@@ -28,50 +30,104 @@
     <section class="hero wrap" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> SENIOR SOFTWARE ENGINEER <span class="eyebrow-sep">/</span> CAIRO, EGYPT</p>
-        <h1>I build the<br><em>systems behind</em><br>what’s next<span class="period">.</span></h1>
+        <h1><span class="line">I build the</span> <span class="line"><em>systems behind</em></span> <span class="line">what’s next<span class="period">.</span></span></h1>
         <p class="hero-lede">Backend engineer with 7+ years turning complex business problems into dependable APIs, payment flows and products that scale.</p>
         <div class="hero-actions"><a class="button button-dark" href="#work">Explore my work <span>↓</span></a><a class="text-link" href="mailto:kerolesmonsef@gmail.com">Get in touch <span>↗</span></a></div>
       </div>
-      <div class="hero-art" aria-label="Abstract illustration of connected backend services">
+      <div class="hero-art" id="hero-stage" role="img" aria-label="Animated diagram: requests travel from the API to core logic, check the cache, write data and publish events">
         <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
-        <div class="art-node node-core"><span class="node-icon">{ }</span><b>CORE</b><small>business logic</small></div>
-        <div class="art-node node-api"><span class="node-icon">↔</span><b>API</b></div>
-        <div class="art-node node-data"><span class="node-icon">▤</span><b>DATA</b></div>
-        <div class="art-node node-events"><span class="node-icon">⌁</span><b>EVENTS</b></div>
-        <div class="art-node node-shield"><span class="node-icon">◈</span></div>
-        <div class="art-caption"><span>DESIGNED FOR</span><strong>reliability at every layer</strong></div>
-        <span class="art-index">01 — 04</span>
+        <svg class="wires" aria-hidden="true"></svg>
+        <div class="art-node node-core" data-node="core"><span class="node-icon">{ }</span><b>CORE</b><small>business logic</small></div>
+        <div class="art-node node-api" data-node="api"><span class="node-icon">↔</span><b>API</b></div>
+        <div class="art-node node-data" data-node="data"><span class="node-icon">▤</span><b>DATA</b></div>
+        <div class="art-node node-events" data-node="events"><span class="node-icon">⌁</span><b>EVENTS</b></div>
+        <div class="art-node node-cache" data-node="cache"><span class="node-icon">◈</span><b>CACHE</b></div>
+        <ol class="hero-log" id="hero-log"><li>request received</li><li>cache miss, reading data</li><li>event published</li></ol>
       </div>
       <div class="hero-foot"><span>JAVA · SPRING BOOT · LARAVEL</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
     </section>
 
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><div><span>Java</span><i>✳</i><span>Spring Boot</span><i>✳</i><span>Kafka</span><i>✳</i><span>PostgreSQL</span><i>✳</i><span>Redis</span><i>✳</i><span>Laravel</span><i>✳</i><span>Microservices</span><i>✳</i><span>WebSockets</span><i>✳</i><span>Docker</span><i>✳</i><span>RabbitMQ</span><i>✳</i><span>MySQL</span><i>✳</i><span>Vue.js</span><i>✳</i><span>Java</span><i>✳</i><span>Spring Boot</span><i>✳</i><span>Kafka</span><i>✳</i><span>PostgreSQL</span><i>✳</i><span>Redis</span><i>✳</i><span>Laravel</span><i>✳</i><span>Microservices</span><i>✳</i><span>WebSockets</span><i>✳</i><span>Docker</span><i>✳</i><span>RabbitMQ</span><i>✳</i><span>MySQL</span><i>✳</i><span>Vue.js</span><i>✳</i></div><div><span>Java</span><i>✳</i><span>Spring Boot</span><i>✳</i><span>Kafka</span><i>✳</i><span>PostgreSQL</span><i>✳</i><span>Redis</span><i>✳</i><span>Laravel</span><i>✳</i><span>Microservices</span><i>✳</i><span>WebSockets</span><i>✳</i><span>Docker</span><i>✳</i><span>RabbitMQ</span><i>✳</i><span>MySQL</span><i>✳</i><span>Vue.js</span><i>✳</i><span>Java</span><i>✳</i><span>Spring Boot</span><i>✳</i><span>Kafka</span><i>✳</i><span>PostgreSQL</span><i>✳</i><span>Redis</span><i>✳</i><span>Laravel</span><i>✳</i><span>Microservices</span><i>✳</i><span>WebSockets</span><i>✳</i><span>Docker</span><i>✳</i><span>RabbitMQ</span><i>✳</i><span>MySQL</span><i>✳</i><span>Vue.js</span><i>✳</i></div></div></div>
+
     <section class="intro-band"><div class="wrap intro-inner"><span class="section-number">01 / THE SHORT VERSION</span><p>I work where <strong>business-critical logic</strong> meets thoughtful engineering — from money movement and digital wallets to real-time experiences and the platforms behind them.</p><span class="intro-star">✳</span></div></section>
 
+    <section class="numbers wrap" aria-label="Impact in numbers">
+      <div class="number"><strong data-count="50" data-pre="$" data-post="M+">$50M+</strong><p>in monthly transactions through a payment processing API I led</p></div>
+      <div class="number number-latency"><strong><span data-count="210" data-from="850">210</span><small>ms</small></strong><p>p95 API latency, down from 850&nbsp;ms, through caching and query optimization</p><div class="latency" aria-hidden="true"><i></i><i></i></div></div>
+      <div class="number"><strong data-count="1" data-post="M+">1M+</strong><p>events a day through a Kafka event-driven system</p></div>
+      <div class="number"><strong data-count="3" data-post="×">3×</strong><p>faster deployment cycles after a move to microservices</p></div>
+    </section>
+
+    <section class="lab" id="system"><div class="wrap section">
+      <div class="section-head"><div><span class="section-number">02 / SYSTEM DESIGN</span><h2>Follow a payment<br><em>end to end.</em></h2></div><p>Money moves once, even when networks retry, traffic jumps or a service goes down. Press the buttons and try to break it.</p></div>
+      <div class="lab-controls">
+        <button type="button" data-act="send">Send a payment</button>
+        <button type="button" data-act="retry">Retry the same payment</button>
+        <button type="button" data-act="spike">Traffic spike</button>
+        <button type="button" data-act="ledger" aria-pressed="false">Take ledger offline</button>
+      </div>
+      <div class="lab-stage" id="lab-stage">
+        <svg class="wires" aria-hidden="true"></svg>
+        <div class="svc s-client" data-node="client"><b>Client</b><small>app or web</small></div>
+        <div class="svc s-gateway" data-node="gateway"><b>Gateway</b><small>auth, rate limit</small></div>
+        <div class="svc s-service" data-node="service"><b>Payments</b><small>Spring Boot</small></div>
+        <div class="svc s-redis" data-node="redis"><b>Redis</b><small>idempotency keys</small></div>
+        <div class="svc s-db" data-node="db"><b>PostgreSQL</b><small>payment + outbox</small></div>
+        <div class="svc s-kafka" data-node="kafka"><b>Kafka</b><small>payment.completed</small><span class="lag" aria-hidden="true"></span></div>
+        <div class="svc s-ledger" data-node="ledger"><b>Ledger</b><small>online</small></div>
+        <div class="svc s-notify" data-node="notify"><b>Notifications</b><small>SMS, email</small></div>
+        <div class="svc s-report" data-node="report"><b>Reporting</b><small>dashboards</small></div>
+      </div>
+      <div class="lab-foot">
+        <p class="lab-explain" id="lab-explain" aria-live="polite">Each payment is checked against Redis, saved in PostgreSQL, then announced on Kafka for other services to pick up.</p>
+        <dl class="lab-stats"><div><dt>Accepted</dt><dd id="st-ok">0</dd></div><div><dt>Rate limited</dt><dd id="st-limit">0</dd></div><div><dt>Duplicates stopped</dt><dd id="st-dupe">0</dd></div><div><dt>Waiting for ledger</dt><dd id="st-lag">0</dd></div></dl>
+        <ol class="lab-log" id="lab-log" aria-label="Event log"></ol>
+      </div>
+      <p class="lab-note">A simulation running in your browser, with made-up traffic.</p>
+    </div></section>
+
     <section class="section wrap" id="work">
-      <div class="section-head"><div><span class="section-number">02 / SELECTED WORK</span><h2>Built to do<br><em>real work.</em></h2></div><p>A selection of systems I’ve helped build professionally, alongside a few public projects that show how I think and work.</p></div>
+      <div class="section-head"><div><span class="section-number">03 / SELECTED WORK</span><h2>Built to do<br><em>real work.</em></h2></div><p>A selection of systems I’ve helped build professionally, alongside a few public projects that show how I think and work.</p></div>
       <div class="work-grid">
         <article class="work-card work-feature"><div class="card-top"><span class="card-type">FINANCIAL SERVICES · PROFESSIONAL</span><span class="card-count">01</span></div><div class="project-art art-wallet"><div class="wallet-card"><span>WALLET</span><b>•••• 4829</b><i>secure by design</i></div><span class="wallet-orbit"></span><span class="wallet-cross">＋</span></div><div class="card-copy"><h3>Financial platforms &amp; payments</h3><p>Backend engineering across digital wallets, online banking and payment products. Secure integrations, transaction workflows and dependable APIs built for sensitive operations.</p><div class="tags"><span>Java</span><span>Spring Boot</span><span>Laravel</span><span>MySQL</span></div></div></article>
         <article class="work-card"><div class="card-top"><span class="card-type">REAL-TIME · PUBLIC REPOSITORY</span><span class="card-count">02</span></div><div class="project-art art-chat"><div class="chat-window"><div class="chat-head"><span></span><span></span><span></span></div><i class="bubble bubble-one">Hey, are you there?</i><i class="bubble bubble-two">Always connected.</i><div class="chat-line"></div></div><span class="signal signal-a">↗</span><span class="signal signal-b">↘</span></div><div class="card-copy"><h3>Real-time chat system</h3><p>A one-to-one messaging app exploring live delivery, event-driven updates and a responsive Vue interface.</p><div class="card-bottom"><div class="tags"><span>Laravel</span><span>WebSockets</span><span>Vue.js</span></div><a class="round-link" href="https://github.com/kerolesmonsef/laravel-vuejs-websockets-chat-app" target="_blank" rel="noreferrer" aria-label="View real-time chat repository">↗</a></div></div></article>
         <article class="work-card"><div class="card-top"><span class="card-type">EVENT-DRIVEN · PUBLIC REPOSITORY</span><span class="card-count">03</span></div><div class="project-art art-kafka"><div class="kafka-ring ring-a"></div><div class="kafka-ring ring-b"></div><div class="kafka-core">K</div><span class="kafka-label label-a">PRODUCER</span><span class="kafka-label label-b">CONSUMER</span><span class="kafka-label label-c">TOPIC</span></div><div class="card-copy"><h3>Kafka with Spring Boot</h3><p>A hands-on Java project working through event production and consumption with Apache Kafka and Spring Boot.</p><div class="card-bottom"><div class="tags"><span>Java</span><span>Spring Boot</span><span>Kafka</span></div><a class="round-link" href="https://github.com/kerolesmonsef/kafka-springboot" target="_blank" rel="noreferrer" aria-label="View Kafka project repository">↗</a></div></div></article>
         <article class="work-card"><div class="card-top"><span class="card-type">PRODUCT ENGINEERING · PROFESSIONAL</span><span class="card-count">04</span></div><div class="project-art art-commerce"><div class="commerce-panel"><div class="commerce-head"><span>STORE / OVERVIEW</span><span>•••</span></div><div class="commerce-stat"><b>Catalog</b><span>Orders</span></div><div class="commerce-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="commerce-foot"><span>CHECKOUT</span><span>● LIVE</span></div></div><span class="commerce-cube">▧</span></div><div class="card-copy"><h3>Commerce, education &amp; insurance</h3><p>Multi-tenant commerce and customer-facing platforms with third-party integrations, operational dashboards and real-time features.</p><div class="tags"><span>PHP</span><span>Laravel</span><span>Node.js</span><span>APIs</span></div></div></article>
       </div>
+      <div class="bench">
+        <a href="https://github.com/kerolesmonsef/Noder" target="_blank" rel="noreferrer"><b>Noder</b><span>A Node.js MVC framework in the style of Laravel, with routing and Eloquent support.</span><i>↗</i></a>
+        <a href="https://github.com/kerolesmonsef/Reflection_API___IOc_Containter___Service_Container" target="_blank" rel="noreferrer"><b>Service container</b><span>Dependency injection in PHP, built on the Reflection API to see how Laravel’s works.</span><i>↗</i></a>
+      </div>
       <div class="work-note"><span>THE WORK THAT MATTERS MOST IS OFTEN PRIVATE.</span><p>Some products were built with teams and can’t be shared publicly. I’m happy to talk through my role and the engineering decisions behind them.</p><a class="text-link" href="mailto:kerolesmonsef@gmail.com?subject=Let%E2%80%99s%20talk%20about%20your%20work">Ask me about the details <span>↗</span></a></div>
     </section>
 
-    <section class="experience-section" id="experience"><div class="wrap section"><div class="section-head experience-head"><div><span class="section-number">03 / EXPERIENCE</span><h2>Growing with<br><em>the challenge.</em></h2></div><p>More than seven years building software with teams across fintech, commerce and digital products.</p></div>
-      <div class="timeline">
+    <section class="frontend-section" id="frontend"><div class="wrap section">
+      <div class="section-head"><div><span class="section-number">04 / FRONTEND</span><h2>And the part<br><em>people touch.</em></h2></div><p>I also build the interface on top of the API. Type in either window and watch the message cross the socket.</p></div>
+      <div class="chat-stage" id="chat-stage"><svg class="wires" aria-hidden="true"></svg>
+        <section class="pane" data-node="a" aria-label="Mona’s chat window"><header><span class="avatar">M</span><b>Mona</b><small>online</small></header><ul class="msgs"></ul><p class="typing" aria-hidden="true"><i></i><i></i><i></i></p><form><input type="text" maxlength="80" autocomplete="off" placeholder="Write a message" aria-label="Message as Mona"><button type="submit" aria-label="Send as Mona">↑</button></form></section>
+        <div class="hub" data-node="hub"><b>WebSocket</b><small>server</small></div>
+        <section class="pane" data-node="b" aria-label="Karim’s chat window"><header><span class="avatar">K</span><b>Karim</b><small>online</small></header><ul class="msgs"></ul><p class="typing" aria-hidden="true"><i></i><i></i><i></i></p><form><input type="text" maxlength="80" autocomplete="off" placeholder="Write a message" aria-label="Message as Karim"><button type="submit" aria-label="Send as Karim">↑</button></form></section>
+      </div>
+      <ol class="chat-log" id="chat-log" aria-label="Socket events"></ol>
+      <div class="fe-foot"><p>A small re-creation made for this page. The original is a one-to-one chat built with Vue.js, Laravel and WebSockets.</p><div class="tags"><span>Vue.js</span><span>JavaScript</span><span>Laravel Echo</span><span>Socket.io</span><span>jQuery</span></div><a class="text-link" href="https://github.com/kerolesmonsef/laravel-vuejs-websockets-chat-app" target="_blank" rel="noreferrer">See the original code <span>↗</span></a></div>
+    </div></section>
+
+    <section class="experience-section" id="experience"><div class="wrap section"><div class="section-head experience-head"><div><span class="section-number">05 / EXPERIENCE</span><h2>Growing with<br><em>the challenge.</em></h2></div><p>More than seven years building software with teams across fintech, commerce and digital products.</p></div>
+      <div class="timeline"><span class="progress" aria-hidden="true"></span>
         <article class="role role-current"><span class="role-mark">01</span><div class="role-main"><div class="role-title"><h3>Senior Backend Developer</h3><span class="current-pill"><i></i> CURRENT</span></div><p class="company">Foo <span>· Remote</span></p><p class="role-description">Building and maintaining backend services for financial products, with Java, Spring Boot and Hibernate.</p><div class="tags"><span>Java 17</span><span>Spring Boot</span><span>Hibernate</span><span>Fintech</span></div></div><div class="role-dates">MAY 2023 — NOW</div></article>
         <article class="role"><span class="role-mark">02</span><div class="role-main"><h3>Senior Backend Developer</h3><p class="company">Mele SBS <span>· Cairo</span></p><p class="role-description">Built backend services for commerce and insurance products, working across integrations, APIs and production systems.</p><div class="tags"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>Integrations</span></div></div><div class="role-dates">SEP 2021 — MAY 2023</div></article>
-        <article class="role"><span class="role-mark">03</span><div class="role-main"><h3>Full-stack Developer</h3><p class="company">US Systems <span>· Egypt</span></p><p class="role-description">Developed and maintained web applications and business-critical modules across the product stack.</p><div class="tags"><span>PHP</span><span>JavaScript</span><span>Web applications</span></div></div><div class="role-dates">JAN 2019 — SEP 2021</div></article>
+        <article class="role"><span class="role-mark">03</span><div class="role-main"><h3>Full-stack Developer</h3><p class="company">UE Systems <span>· Egypt</span></p><p class="role-description">Developed and maintained web applications and business-critical modules across the product stack.</p><div class="tags"><span>PHP</span><span>JavaScript</span><span>Web applications</span></div></div><div class="role-dates">JAN 2019 — SEP 2021</div></article>
         <article class="role"><span class="role-mark">04</span><div class="role-main"><h3>Full-stack Developer</h3><p class="company">OfferToClose <span>· Remote</span></p><p class="role-description">Worked remotely with a US-based team on full-stack product development.</p><div class="tags"><span>PHP</span><span>Full-stack</span></div></div><div class="role-dates">JUN 2018 — DEC 2018</div></article>
       </div>
     </div></section>
 
-    <section class="section wrap about-section" id="about"><div class="section-number">04 / HOW I WORK</div><div class="about-layout"><div><h2>Good systems<br>start with <em>good questions.</em></h2><p class="about-lede">I’m a backend engineer who likes to understand the problem before reaching for a framework. That means caring about the edge cases, the data model and what happens when something fails.</p><p class="about-body">My experience spans Java and Spring Boot, PHP and Laravel, with hands-on work in APIs, databases, distributed systems and third-party integrations. I enjoy collaborating across a team and leaving systems easier to understand than I found them.</p><div class="about-location"><span class="location-pin">⌖</span><span>Based in <strong>Cairo, Egypt</strong><br><small>Open to remote and hybrid teams</small></span></div></div><div class="toolbox"><div class="toolbox-head"><span>THE TOOLBOX</span><span>SELECTED</span></div><div class="tool-group"><span>01 — BACKEND</span><p>Java <b>·</b> Spring Boot <b>·</b> PHP <b>·</b> Laravel <b>·</b> Node.js <b>·</b> REST APIs</p></div><div class="tool-group"><span>02 — DATA &amp; EVENTS</span><p>MySQL <b>·</b> PostgreSQL <b>·</b> Redis <b>·</b> Kafka <b>·</b> RabbitMQ</p></div><div class="tool-group"><span>03 — ENGINEERING</span><p>Microservices <b>·</b> System design <b>·</b> Docker <b>·</b> CI/CD <b>·</b> Testing</p></div><div class="toolbox-foot"><span>ALWAYS LEARNING</span><span>✳</span></div></div></div></section>
+    <section class="section wrap about-section" id="about"><div class="section-number">06 / HOW I WORK</div><div class="about-layout"><div><h2>Good systems<br>start with <em>good questions.</em></h2><p class="about-lede">I’m a backend engineer who likes to understand the problem before reaching for a framework. That means caring about the edge cases, the data model and what happens when something fails.</p><p class="about-body">My experience spans Java and Spring Boot, PHP and Laravel, with hands-on work in APIs, databases, distributed systems and third-party integrations. I enjoy collaborating across a team and leaving systems easier to understand than I found them.</p><div class="about-location"><!-- To use a real photo: add it to assets/ and change this src. Portrait 4:5 works best. --><img class="portrait" src="assets/portrait.svg" width="128" height="160" alt="Keroles Monsef"><span>Based in <strong>Cairo, Egypt</strong><br><small>Open to remote and hybrid teams</small></span></div></div><div class="toolbox"><div class="toolbox-head"><span>THE TOOLBOX</span><span>SELECTED</span></div><div class="tool-group"><span>01 — BACKEND</span><p>Java <b>·</b> Spring Boot <b>·</b> PHP <b>·</b> Laravel <b>·</b> Node.js <b>·</b> REST APIs</p></div><div class="tool-group"><span>02 — DATA &amp; EVENTS</span><p>MySQL <b>·</b> PostgreSQL <b>·</b> Redis <b>·</b> Kafka <b>·</b> RabbitMQ</p></div><div class="tool-group"><span>03 — FRONTEND</span><p>Vue.js <b>·</b> JavaScript <b>·</b> jQuery <b>·</b> WebSockets</p></div><div class="tool-group"><span>04 — ENGINEERING</span><p>Microservices <b>·</b> System design <b>·</b> Docker <b>·</b> CI/CD <b>·</b> Testing</p></div><div class="toolbox-foot"><span>ALWAYS LEARNING</span><span>✳</span></div></div></div></section>
 
-    <section class="contact-section"><div class="wrap contact-inner"><div><span class="section-number">05 / NEXT UP</span><h2>Have a good<br>problem for me?</h2></div><div class="contact-right"><p>I’m interested in thoughtful teams and challenging backend work in fintech, payments and product engineering.</p><a class="button button-light" href="mailto:kerolesmonsef@gmail.com?subject=Let%E2%80%99s%20talk">Start a conversation <span>↗</span></a><div class="social-links"><a href="https://github.com/kerolesmonsef" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/keromonsef" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="mailto:kerolesmonsef@gmail.com">Email <span>↗</span></a></div></div><div class="contact-bg">KM</div></div></section>
+    <section class="contact-section"><div class="wrap contact-inner"><div><span class="section-number">07 / NEXT UP</span><h2>Have a good<br>problem for me?</h2></div><div class="contact-right"><p>I’m interested in thoughtful teams and challenging backend work in fintech, payments and product engineering.</p><a class="button button-light" href="mailto:kerolesmonsef@gmail.com?subject=Let%E2%80%99s%20talk">Start a conversation <span>↗</span></a><div class="social-links"><a href="https://github.com/kerolesmonsef" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/keromonsef" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="mailto:kerolesmonsef@gmail.com">Email <span>↗</span></a></div></div><div class="contact-bg">KM</div></div></section>
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#home"><span class="mark">KM</span><span>Keroles Monsef</span></a><span>BUILT WITH CARE IN CAIRO <b>✳</b></span><a href="#home">BACK TO TOP ↑</a><small>© <span id="year">2026</span> KEROLES MONSEF</small></footer>
+  <button class="motion-toggle" type="button" aria-label="Pause motion" hidden></button>
   <script src="script.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
