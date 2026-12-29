@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Message Road</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <button id="home" class="ghost" type="button"></button>
+  <div class="shift"><b id="levelName"></b><span id="contract"></span></div>
+  <div class="coins"><span id="coinLabel"></span><b id="coins">0</b><span id="goal"></span></div>
+  <button id="sound" class="ghost" type="button" aria-pressed="true"></button>
+  <button class="ghost" id="lang" type="button" data-ga-locale-switch></button>
+</header>
+<main id="world" class="world">
+  <section class="desk">
+    <div class="top"><div class="queue" id="queue" role="group"></div><div class="backend" id="backend" dir="ltr"></div></div>
+    <div class="board" id="board" dir="ltr"></div>
+    <div class="shelf"><h2 id="shelfTitle"></h2><div class="cards" id="cards" dir="ltr"></div></div>
+  </section>
+  <aside class="side">
+    <section class="env" id="env" dir="ltr"></section>
+    <section class="console"><h2 id="logTitle"></h2><div id="logs" dir="ltr"></div></section>
+  </aside>
+  <div id="letter" class="letter" aria-hidden="true" hidden></div>
+</main>
+<footer class="tools" id="tools">
+  <button id="play" class="go" type="button"></button>
+  <button id="speed" type="button" class="act"></button>
+  <button id="retry" type="button" class="act"></button>
+  <button id="hint" type="button" class="act"></button>
+  <button id="codeBtn" type="button" class="act" aria-expanded="false"></button>
+  <p id="say" role="status" aria-live="polite"></p>
+</footer>
+<pre id="code" class="code" dir="ltr" hidden></pre>
+<div id="sheet" class="sheet"><div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" tabindex="-1"></div></div>
+<script src="rules.js"></script>
+<script src="text.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
