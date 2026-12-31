@@ -11,7 +11,7 @@ let tab='w',screen='menu',paused=false,evoAt=0;
 const keepRun=()=>{if(!S||S.quiet)return;if(S.mode==='play'||S.mode==='evo'){if(S.winT){persist();return}const p=S.p;SAVE.run={L:S.L,night:S.night,t:S.t,lvl:S.lvl,xp:S.xp,evo:S.mode==='evo',ab:S.ab,hp:p.hp,max:p.max,food:p.food,rage:S.rage,kills:S.kills,eaten:S.eaten,gain:S.gain,revived:S.revived,told:S.told,boss:S.boss&&!S.boss.dead?S.boss.hp/S.boss.max:null}}persist()};
 const seedFood=()=>{for(let i=0;i<14;i++){const a=rnd(TAU),d=rnd(90,340);addFood(Math.cos(a)*d,Math.sin(a)*d)}};
 const begin=(lv,night,run)=>{parts=[];S=fresh('play',lv,night);S.snap=1;equip();fade=1;screen='play';paused=false;
- if(run){Object.assign(S,{t:run.t,lvl:run.lvl,xp:run.xp,rage:run.rage,kills:run.kills,eaten:run.eaten,gain:run.gain,revived:run.revived,told:run.told||{},ab:{...run.ab}});for(const k in S.ab)if(!WP[k]&&!PS[k])delete S.ab[k];giveArms();if(rk('kids'))giveKids();Object.assign(S.p,{hp:Math.max(run.hp,run.max*.35),max:run.max,food:Math.max(50,run.food),r:Math.min(60,22+run.lvl*2.9)})}
+ if(run){Object.assign(S,{t:run.t,lvl:run.lvl,xp:run.xp,rage:run.rage,kills:run.kills,eaten:run.eaten,gain:run.gain,revived:run.revived,told:run.told||{}});/* lab purchases made since the save count too */for(const k in S.ab)S.ab[k]=Math.max(S.ab[k],run.ab[k]||0);for(const k in PS)if(run.ab[k])S.ab[k]=run.ab[k];giveArms();if(rk('kids'))giveKids();const max=maxHp();Object.assign(S.p,{hp:clamp(run.hp+max-run.max,max*.35,max),max,food:Math.max(50,run.food),r:Math.min(60,22+run.lvl*2.9)})}
  seedFood();cam.x=cam.y=0;zoomTo(true);tint();show(null);UI.own();
  if(run&&run.boss!=null)spawnBoss(run.boss);else if(!run)intro(LEVELS[lv].n,LEVELS[lv].hz);
  if(run&&run.evo){S.offer=options();if(S.offer.length){S.mode='evo';UI.evo()}else S.offer=null}keepRun()};
@@ -37,19 +37,21 @@ const menu=()=>{screen='menu';paused=false;demo();drawMenu();show('menu')};
 const drawMenu=()=>{const i=SAVE.sel,l=LEVELS[i],open=unlocked(i),r=SAVE.run&&SAVE.run.L===i&&open?SAVE.run:null,all=SAVE.stars.every(Boolean);if(!all)SAVE.night=false;
  $('mdna').innerHTML=dna(SAVE.dna);$('info').innerHTML=`<b>${l.n}</b>${open?l.story:'اهزم '+LEVELS[i-1].boss+' الأول عشان تفتحها.'}<br><span>الزعيم: ${l.boss}. ${l.hz}.</span>`;
  $('map').innerHTML=LEVELS.map((m,j)=>`<button data-i="${j}" aria-pressed="${j===i}" style="--c:${m.c}" class="${unlocked(j)?'':'lock'}">${unlocked(j)?`<b>${j+1}</b>`:svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}<span>${m.n}</span>${unlocked(j)?`<span class="st">${stars((SAVE.night?SAVE.dark:SAVE.stars)[j])}</span>`:''}</button>`).join('');
+ $('kit').innerHTML='<b>هتبدأ بـ</b>'+['arms',...SAVE.eq].map(k=>`<span style="color:${WP[k].c}">${svg(WP[k].i)}${WP[k].n} ${Math.max(startRank(k),r&&r.ab[k]||0)}</span>`).join('');
  $('go').disabled=!open;$('go').textContent=!open?'مقفولة':r?'كمّل من مكانك':'ابدأ';$('restart').hidden=!r;$('nightL').hidden=!all;$('night').checked=SAVE.night;labCount();
  if(!canSave)$('restart').hidden=false,$('restart').textContent='المتصفح مانع الحفظ، تقدمك هيضيع لو قفلت'};
-const shop=()=>{screen='shop';if(S.mode!=='demo')demo();drawShop();show('shop');$('items').scrollTop=0};
+const shop=()=>{fitMsg='';screen='shop';if(S.mode!=='demo')demo();drawShop();show('shop');$('items').scrollTop=0};
 const pips=(n,m)=>`<span class="pips">${Array.from({length:m},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
 const buyBtn=(c,k,txt='')=>`<button class="buy" data-buy="${k}" ${SAVE.dna<c?'disabled':''}>${txt}${dna(c)}</button>`;
 const drawShop=()=>{$('sdna').innerHTML=dna(SAVE.dna);$('tw').setAttribute('aria-pressed',tab==='w');$('tb').setAttribute('aria-pressed',tab==='b');
- $('slotinfo').textContent=tab==='w'?`مركب ${SAVE.eq.length} من ${slots()} أسلحة. الدراعات معاك دايما.`:'تطوير دايم، شغال في كل المراحل.';
- $('items').innerHTML=tab==='w'?Object.keys(WP).map(k=>{const w=WP[k],o=SAVE.own[k],e=SAVE.eq.includes(k);return`<div class="it ${e||k==='arms'?'eq':''}" style="--c:${w.c}">${svg(w.i)}<div><b>${w.n}</b>${o?pips(o,LAB_MAX):''}<p>${w.d}${o&&o<LAB_MAX?`. الترقية: ضرر +25%`:''}</p></div><div class="act">${o?(o<LAB_MAX?buyBtn(labCost(k),k):'<button disabled>كامل</button>')+(k==='arms'?'':`<button class="${e?'off':''}" data-eq="${k}">${e?'مركب':'ركّب'}</button>`):buyBtn(w.price,k)}</div></div>`}).join('')
+ $('slotinfo').textContent=tab==='w'?fitMsg||`مركب ${SAVE.eq.length} من ${slots()} أسلحة. الدراعات معاك دايما.`:'تطوير دايم، شغال في كل المراحل.';
+ $('items').innerHTML=tab==='w'?Object.keys(WP).map(k=>{const w=WP[k],o=SAVE.own[k],e=SAVE.eq.includes(k);return`<div class="it ${e||k==='arms'?'eq':''}" style="--c:${w.c}">${svg(w.i)}<div><b>${w.n}</b>${o?pips(o,LAB_MAX):''}<p>${w.d}${o&&o<LAB_MAX?`. الترقية: ${o<4?`تبدأ الدور بـ ${w.up[o]}، و`:''}ضرر +25%`:''}</p></div><div class="act">${o?(o<LAB_MAX?buyBtn(labCost(k),k):'<button disabled>كامل</button>')+(k==='arms'?'':`<button class="${e?'off':''}" data-eq="${k}">${e?'مركب':'ركّب'}</button>`):buyBtn(w.price,k)}</div></div>`}).join('')
  :Object.keys(BD).map(k=>{const b=BD[k],l=SAVE.body[k]||0,m=l>=b.max;return`<div class="it" style="--c:${b.c}">${svg(b.i)}<div><b>${b.n}</b>${pips(l,b.max)}<p>${m?b.d(l):(l?b.d(l)+' ← ':'')+b.d(l+1)}</p></div><div class="act">${m?'<button disabled>كامل</button>':buyBtn(bodyCost(k),k)}</div></div>`}).join('')};
-const buy=k=>{const w=tab==='w',c=w?(SAVE.own[k]?labCost(k):WP[k].price):bodyCost(k);if(SAVE.dna<c)return false;if(w?SAVE.own[k]>=LAB_MAX:(SAVE.body[k]||0)>=BD[k].max)return false;SAVE.dna-=c;
- if(w){if(SAVE.own[k])SAVE.own[k]++;else{SAVE.own[k]=1;if(SAVE.eq.length<slots())SAVE.eq.push(k)}}else SAVE.body[k]=(SAVE.body[k]||0)+1;persist();return true};
+let fitMsg='';
+const buy=k=>{fitMsg='';const w=tab==='w',c=w?(SAVE.own[k]?labCost(k):WP[k].price):bodyCost(k);if(SAVE.dna<c)return false;if(w?SAVE.own[k]>=LAB_MAX:(SAVE.body[k]||0)>=BD[k].max)return false;SAVE.dna-=c;
+ if(w){if(SAVE.own[k])SAVE.own[k]++;else{SAVE.own[k]=1;const out=SAVE.eq.length>=slots()?SAVE.eq.shift():null;SAVE.eq.push(k);fitMsg=`${WP[k].n} اتركب وهتبدأ بيه.${out?` شال مكانه: ${WP[out].n}.`:''}`}}else SAVE.body[k]=(SAVE.body[k]||0)+1;persist();return true};
 const refit=()=>{equip();S.cd={};ring(S.p.x,S.p.y,260,MINT,.7,.05,1);puff(S.p.x,S.p.y,60,GOLD,260,11,.9);drawShop()};
-const toggleEq=k=>{const i=SAVE.eq.indexOf(k);if(i>=0)SAVE.eq.splice(i,1);else{if(SAVE.eq.length>=slots())SAVE.eq.shift();SAVE.eq.push(k)}persist()};
+const toggleEq=k=>{fitMsg='';const i=SAVE.eq.indexOf(k);if(i>=0)SAVE.eq.splice(i,1);else{if(SAVE.eq.length>=slots())SAVE.eq.shift();SAVE.eq.push(k)}persist()};
 
 /* ---------- camera and loop ---------- */
 const zoomTo=(snap,dt=0)=>{const b=S.boss&&!S.boss.dead,z=Math.sqrt(W*Hh)/(S.mode==='demo'?(screen==='shop'?620:560):600+(S.p.r-26)*5+(b?[130,190,190,170][S.L]:0));zoom=snap?z:lerp(zoom,z,Math.min(1,dt*1.6))};

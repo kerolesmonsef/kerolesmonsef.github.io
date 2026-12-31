@@ -17,7 +17,9 @@ const addFood=(x,y,big,vx=0,vy=0)=>S.foods.push({x,y,vx,vy,big,r:big?10:6.5,age:
 const giveArms=()=>{const n=2+2*rk('arms');S.arms=Array.from({length:n},(_,i)=>({a:i/n*TAU+.4,x:S.p.x,y:S.p.y,cd:i*.1,tgt:null,held:null,ph:rnd(TAU)}))};
 const giveKids=()=>{const n=1+rk('kids');S.kids=Array.from({length:n},(_,i)=>({i,x:S.p.x,y:S.p.y,cd:0,sh:rnd(1),seed:rnd(9)}))};
 const grant=k=>{S.ab[k]=rk(k)+1;const p=S.p;if(k==='arms')giveArms();if(k==='kids')giveKids();if(k==='skin'){p.max+=35;p.hp=Math.min(p.max,p.hp+55)}UI.own&&!S.quiet&&UI.own()};
-const equip=()=>{S.ab={};const p=S.p;p.max=100+15*(SAVE.body.hp||0);p.hp=p.max;for(const k of['arms',...SAVE.eq])S.ab[k]=1;giveArms();if(rk('kids'))giveKids()};
+const maxHp=()=>100+15*(SAVE.body.hp||0)+6*(S.lvl-1)+35*rk('skin');
+/* everything bought and equipped is there from the first second */
+const equip=()=>{S.ab={};const p=S.p;p.max=p.hp=maxHp();for(const k of['arms',...SAVE.eq])S.ab[k]=startRank(k);giveArms();if(rk('kids'))giveKids()};
 /* no luck: every weapon you brought and every passive is on the table */
 const options=()=>[...['arms',...SAVE.eq].filter(k=>rk(k)&&rk(k)<4),...Object.keys(PS).filter(k=>rk(k)<PS[k].max)];
 const evolve=()=>{S.xp-=need();S.lvl++;const p=S.p;p.max+=6;p.hp=Math.min(p.max,p.hp+18);ring(p.x,p.y,p.r*7,MINT,.8,.05,1);ring(p.x,p.y,p.r*4,GOLD,.6);puff(p.x,p.y,70,MINT,260,11,.9);if(!S.quiet)[440,554,659,880].forEach((f,i)=>setTimeout(()=>tone('ev'+i,f,f*1.01,.5,.2,'triangle'),i*80));

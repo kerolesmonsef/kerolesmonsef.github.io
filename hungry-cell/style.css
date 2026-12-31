@@ -40,6 +40,7 @@ p{margin:0}
 #map button{display:grid;justify-items:center;gap:2px;padding:9px 2px 7px;border-radius:18px;border:2px solid #ffffff1f;background:#0b1220;font-size:13px;line-height:1.25;min-height:88px;align-content:center}
 #map b{font:400 27px/1 Lalezar,Cairo;color:var(--c)}#map [aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#0b1220)}#map .lock{color:#ffffff80}
 .st{display:flex;gap:1px}.st svg{width:14px;height:14px;stroke:#ffd166}.st .f{fill:#ffd166}
+#kit{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;font-size:14px}#kit b{color:#ffffffc4}#kit span{display:inline-flex;align-items:center;gap:4px}#kit svg{width:18px;height:18px}
 .row{display:grid;grid-template-columns:3fr 2fr;gap:10px}
 .go,.alt{min-height:54px;padding:0 18px;border:0;border-radius:27px;background:var(--a);color:#04110f;font-size:19px}.alt{background:#ffffff1f;color:#fff;font-size:16px}
 .go:disabled{background:#ffffff1c;color:#ffffff90;cursor:default}
